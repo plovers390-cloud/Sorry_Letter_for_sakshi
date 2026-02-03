@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letters For You 💌</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+NZ+Basic:wght@100..400&display=swap"
+        rel="stylesheet">
+    <link rel="shortcut icon" href="/img/fiv.jpeg" type="image/x-icon">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Playwrite NZ Basic", cursive;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b9d;
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Page 1 - Opening */
+        #page1 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-envelope {
+            width: 200px;
+            height: 140px;
+            background: linear-gradient(145deg, #ff8fa3, #ff6b9d);
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.3);
+        }
+
+        .hero-envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(145deg, #ffb3c1, #ff8fa3);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            z-index: 2;
+        }
+
+        .tap-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff4d6d;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            animation: pulse 2s infinite;
+            z-index: 3;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: translateX(-50%) scale(1);
+            }
+
+            50% {
+                transform: translateX(-50%) scale(1.1);
+            }
+        }
+
+        .side-title {
+            margin-top: 40px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff4d6d;
+            text-shadow: 2px 2px 4px rgba(255, 77, 109, 0.2);
+            animation: glow 3s ease-in-out infinite;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                text-shadow: 2px 2px 4px rgba(255, 77, 109, 0.2);
+            }
+
+            50% {
+                text-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+            }
+        }
+
+        /* Page 2 - Grid of envelopes */
+        #page2 {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page2-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ff4d6d;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 80px;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .envelope {
+            width: 160px;
+            height: 110px;
+            background: linear-gradient(145deg, #ff8fa3, #ff6b9d);
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+            opacity: 0;
+            transform: scale(0.3) translateY(50px);
+            animation: envelopeAppear 0.6s ease forwards;
+        }
+
+        .envelope:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .envelope:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .envelope:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .envelope:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes envelopeAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(50px) rotate(-10deg);
+            }
+
+            60% {
+                transform: scale(1.1) translateY(-10px) rotate(5deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0) rotate(0deg);
+            }
+        }
+
+        .envelope:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.4);
+        }
+
+        .envelope.opening {
+            animation: envelopeOpen 0.8s ease forwards;
+        }
+
+        @keyframes envelopeOpen {
+            0% {
+                transform: scale(1);
+            }
+
+            30% {
+                transform: scale(1.2) rotateY(10deg);
+            }
+
+            60% {
+                transform: scale(1.15) rotateY(-10deg);
+            }
+
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55px;
+            background: linear-gradient(145deg, #ffb3c1, #ff8fa3);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            z-index: 2;
+            transition: transform 0.5s ease;
+        }
+
+        .envelope.opening::before {
+            transform: rotateX(180deg);
+        }
+
+        /* Letter sliding out effect */
+        .envelope::after {
+            content: '💌';
+            position: absolute;
+            font-size: 40px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        .envelope.opening::after {
+            opacity: 1;
+            top: -20%;
+            transform: translate(-50%, -50%) scale(1.3);
+        }
+
+        .env-label {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+            z-index: 3;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Memory Modal */
+        .memory-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .memory-card {
+            background: #fff9c4;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .memory-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        .memory-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .memory-text {
+            font-size: 15px;
+            color: #5d4037;
+            line-height: 1.8;
+            font-family: "Playwrite NZ Basic", cursive;
+            min-height: 100px;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 18px;
+            background: #ff6b9d;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .back-btn {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .back-btn:hover {
+            background: #ff4d6d;
+            transform: scale(1.05);
+        }
+
+        /* Final Apology Screen */
+        #finalSurprise {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .apology-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            max-width: 450px;
+            box-shadow: 0 25px 80px rgba(255, 107, 157, 0.4);
+            animation: fadeIn 1s ease;
+            border: 3px solid #ffb3c1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .apology-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .apology-text {
+            font-family: "Playwrite NZ Basic", cursive;
+            font-size: 1.6rem;
+            color: #ff4d6d;
+            margin: 12px 0;
+            line-height: 1.4;
+        }
+
+        .apology-text.small {
+            font-size: 1.2rem;
+            color: #ff6b9d;
+        }
+
+        .stay-btn {
+            background: linear-gradient(145deg, #ff6b9d, #ff4d6d);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.4);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .stay-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.6);
+        }
+
+        /* Final GIF Screen */
+        #finalGifScreen {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .final-gif-container {
+            text-align: center;
+            animation: fadeInGif 1.5s ease;
+        }
+
+        @keyframes fadeInGif {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .final-gif {
+            width: 400px;
+            max-width: 90vw;
+            height: auto;
+            border-radius: 25px;
+            box-shadow: 0 30px 80px rgba(255, 107, 157, 0.6);
+            border: 5px solid #ff6b9d;
+        }
+
+        .final-message {
+            font-family: "Playwrite NZ Basic", cursive;
+            font-size: 2.5rem;
+            color: #ff4d6d;
+            margin-top: 30px;
+            text-shadow: 3px 3px 6px rgba(255, 77, 109, 0.3);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid {
+                gap: 55px;
+                padding: 10px;
+            }
+
+            .envelope {
+                width: 130px;
+                height: 90px;
+            }
+
+            .env-label {
+                font-size: 10px;
+                bottom: 15px;
+            }
+
+            .memory-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .memory-img {
+                width: 150px;
+                height: 150px;
+            }
+
+            .back-btn {
+                align-self: center;
+            }
+
+            .side-title {
+                font-size: 1.8rem;
+            }
+
+            .final-gif {
+                width: 90vw;
+            }
+
+            .final-message {
+                font-size: 1.8rem;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Music Popup */
+        .music-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .music-container {
+            background: linear-gradient(145deg, #fff9c4, #ffe0f0);
+            border-radius: 25px;
+            padding: 40px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            max-width: 600px;
+            box-shadow: 0 30px 90px rgba(255, 107, 157, 0.6);
+            animation: popIn 0.5s ease;
+            border: 4px solid #ff6b9d;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .music-gif {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            flex-shrink: 0;
+        }
+
+        .music-content {
+            flex: 1;
+            text-align: center;
+        }
+
+        .music-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ff4d6d;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(255, 77, 109, 0.2);
+        }
+
+        .music-text {
+            font-size: 15px;
+            color: #5d4037;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .music-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .music-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .yes-btn {
+            background: linear-gradient(145deg, #ff6b9d, #ff4d6d);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(255, 77, 109, 0.6);
+        }
+
+        .no-btn {
+            background: #f0f0f0;
+            color: #666;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .no-btn:hover {
+            background: #e0e0e0;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .music-container {
+                flex-direction: column;
+                padding: 25px;
+                max-width: 90%;
+            }
+
+            .music-gif {
+                width: 150px;
+                height: 150px;
+            }
+
+            .music-title {
+                font-size: 1.5rem;
+            }
+
+            .music-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .music-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <base target="_blank">
+</head>
+
+<body>
+    <!-- Music Popup -->
+    <div id="musicPopup" class="music-popup">
+        <div class="music-container">
+            <img src="/gif/danceloop.gif" alt="Music GIF" class="music-gif">
+            <div class="music-content">
+                <h2 class="music-title"><i class="fa-solid fa-music"></i> Play Music? <i class="fa-solid fa-music"></i>
+                </h2>
+                <p class="music-text">Would you like to play romantic music while exploring?</p>
+                <div class="music-buttons">
+                    <button class="music-btn yes-btn" onclick="playMusic()">Yes 💕</button>
+                    <button class="music-btn no-btn" onclick="skipMusic()">No Thanks</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="/audio/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- PAGE 1: Opening Screen -->
+    <div id="page1">
+        <div class="hero-envelope" onclick="goToPage2()">
+            <div class="tap-btn">Tap 💌</div>
+        </div>
+        <h1 class="side-title">Something from my heart... 🤍</h1>
+    </div>
+
+    <!-- PAGE 2: Four Envelopes Grid -->
+    <div id="page2">
+        <h2 class="page2-title">Open each envelope... 💕</h2>
+        <div class="grid">
+            <div class="envelope" onclick="openMemory(1, this)" data-id="1">
+                <span class="env-label">Just You 🤍</span>
+            </div>
+            <div class="envelope" onclick="openMemory(2, this)" data-id="2">
+                <span class="env-label">You Matter ✨</span>
+            </div>
+            <div class="envelope" onclick="openMemory(3, this)" data-id="3">
+                <span class="env-label">A Memory 🌟</span>
+            </div>
+            <div class="envelope" onclick="openMemory(4, this)" data-id="4">
+                <span class="env-label">Still You 💖</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memory Modal (Popup) -->
+    <div id="memoryModal" class="memory-modal" onclick="closeMemory(event)">
+        <div class="memory-card" onclick="event.stopPropagation()">
+            <img id="memoryImg" class="memory-img" src="" alt="Memory">
+            <div class="memory-content">
+                <p id="memoryText" class="memory-text"></p>
+                <button class="back-btn" onclick="closeMemory()">← Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: Final Apology -->
+    <div id="finalSurprise">
+        <div class="apology-box">
+            <img class="apology-img"
+                src="/img/im6.jpeg"
+                alt="Couple Hugging">
+            <p class="apology-text">Mujhe pata hai tum hurt ho, Sakshi…</p>
+            <p class="apology-text">Dil se sorry bol raha.., Sorry Baby💖</p>
+            <p class="apology-text small">
+                Main waada karta hoon, aisa dobara nahi hoga,<br>
+                to please… mujhe maaf kar do na? 🥺❤️
+            </p>
+
+            <button class="stay-btn" onclick="showLovePoster()">Maaf Kiya? 💕</button>
+        </div>
+    </div>
+
+    <!-- PAGE 4: Final GIF -->
+    <div id="finalGifScreen">
+        <div class="final-gif-container">
+            <img class="final-gif" src="/gif/love.gif" alt="Love GIF">
+            <h1 class="final-message">I Love You Forever 💕</h1>
+        </div>
+    </div>
+
+    <script>
+        // Memory data for each envelope
+        const memories = {
+            1: {
+                text: "Is bheed bhari duniya mein, agar kahin mera dil khud ko mehfooz maanta hai, to wo jagah sirf tum ho, Sakshi. Waqt badla, halaat badle, phases aaye — par tumhare saath sukoon hamesha wahi raha.",
+                img: "/img/img5.jpeg"
+            },
+            2: {
+                text: "Sakshi, shayad tumhe khud bhi andaza nahi hai, par tum meri zindagi mein roshni bankar aayi ho. Tumhari maujoodgi, tumhari awaaz, tumhari wo chhoti-chhoti aadatein — dheere-dheere sab kuch mera sa lagne laga.",
+                img: "/img/img1.jpeg"
+            },
+            3: {
+                text: "Mujhe jeetna nahi hai, mujhe sahi bhi nahi banna, Sakshi. Mujhe bas tum chahiye. Kyunki har jeeti hui behas bekaar lagti hai, agar uske baad tum meri zindagi mein na ho.",
+                img: "/img/img2.jpeg"
+            },
+            4: {
+                text: "Din mushkil ho sakte hain, raaste thode uljhe hue ho sakte hain — par meri choice kabhi uljhi nahi, Sakshi. Wo hamesha tum hi rahi ho. Main tumse bhaag nahi raha, main yahin hoon… aur tumhare saath hi rehna chahta hoon.",
+                img: "/img/img3.jpeg"
+            }
+        };
+
+
+        // Track opened envelopes
+        let openedEnvelopes = new Set();
+        let typingInterval;
+
+        // Music functions
+        function playMusic() {
+            const music = document.getElementById('bgMusic');
+            const popup = document.getElementById('musicPopup');
+
+            music.play().catch(err => {
+                console.log("Music play failed:", err);
+            });
+
+            popup.style.display = 'none';
+        }
+
+        function skipMusic() {
+            const popup = document.getElementById('musicPopup');
+            popup.style.display = 'none';
+        }
+
+        // Create floating hearts in background
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = ['💕', '💖', '💗', '💓', '💝', '🤍'][Math.floor(Math.random() * 6)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Navigate from Page 1 to Page 2
+        function goToPage2() {
+            console.log("Going to page 2...");
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+            document.getElementById('page2').style.minHeight = '100vh';
+        }
+
+        // Open memory modal with typing effect
+        function openMemory(num, el) {
+            console.log("Opening memory:", num);
+
+            // Add opening animation to envelope
+            el.classList.add('opening');
+
+            setTimeout(() => {
+                const modal = document.getElementById('memoryModal');
+                const img = document.getElementById('memoryImg');
+                const textEl = document.getElementById('memoryText');
+
+                // Set image
+                img.src = memories[num].img;
+
+                // Show modal
+                modal.style.display = 'flex';
+
+                // Typing effect
+                const fullText = memories[num].text;
+                textEl.innerHTML = '<span class="typing-cursor"></span>';
+                let i = 0;
+
+                // Clear any existing typing
+                if (typingInterval) clearInterval(typingInterval);
+
+                typingInterval = setInterval(() => {
+                    if (i < fullText.length) {
+                        textEl.innerHTML = fullText.substring(0, i + 1) + '<span class="typing-cursor"></span>';
+                        i++;
+                    } else {
+                        clearInterval(typingInterval);
+                        textEl.innerHTML = fullText;
+                    }
+                }, 40);
+
+                // Mark as opened
+                if (!el.classList.contains('opened')) {
+                    el.classList.add('opened');
+                    el.style.transform = 'scale(0.9)';
+                    el.style.opacity = '0.7';
+                    openedEnvelopes.add(num);
+                }
+            }, 400); // Delay to show envelope opening animation
+        }
+
+        // Close memory modal
+        function closeMemory(e) {
+            if (!e || e.target.id === 'memoryModal') {
+                document.getElementById('memoryModal').style.display = 'none';
+                if (typingInterval) clearInterval(typingInterval);
+
+                // Check if all 4 opened after closing
+                if (openedEnvelopes.size === 4) {
+                    setTimeout(() => {
+                        document.getElementById('page2').style.display = 'none';
+                        document.getElementById('finalSurprise').style.display = 'flex';
+                    }, 2000);
+                }
+            }
+        }
+
+        // Show final GIF screen with heart explosion
+        function showLovePoster() {
+            document.getElementById('finalSurprise').style.display = 'none';
+            document.getElementById('finalGifScreen').style.display = 'flex';
+
+            // Heart explosion effect
+            const colors = ['💕', '💖', '💗', '💓', '💝', '💘', '💞', '❤️', '🤍', '💌'];
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.fontSize = (25 + Math.random() * 30) + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '9999';
+                    heart.style.transform = 'translate(-50%, -50%)';
+                    document.body.appendChild(heart);
+
+                    const angle = (Math.PI * 2 * i) / 80 + (Math.random() - 0.5);
+                    const velocity = 200 + Math.random() * 300;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity;
+
+                    heart.animate([
+                        { transform: 'translate(-50%, -50%) scale(0)', opacity: 1 },
+                        { transform: `translate(calc(-50% + ${vx}px), calc(-50% + ${vy}px)) scale(1.8) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                    ], {
+                        duration: 2500,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    }).onfinish = () => heart.remove();
+                }, i * 20);
+            }
+        }
+
+        // Initialize
+        createHearts();
+
+        // Debug: Check if elements exist
+        console.log("Page 1:", document.getElementById('page1'));
+        console.log("Page 2:", document.getElementById('page2'));
+        console.log("Final Surprise:", document.getElementById('finalSurprise'));
+        console.log("Final GIF:", document.getElementById('finalGifScreen'));
+    </script>
+</body>
+
+</html>
